@@ -1,5 +1,62 @@
 # Dashboard Layout Studio — Beta Release Notes
 
+## 1.18.787
+
+- Changed: Full Preferences and Dashboard Options now use matching Dashboard Devices-style section headers, blue-gray backgrounds, compact layouts, and consistent dropdown and action-button styling in Light and Dark mode.
+- Fixed: Dashboard loading now distinguishes invalid device assignments from unauthorized devices, opens the appropriate Tile Devices or Dashboard Devices review panel, and provides a clearer **Ignore** option for unauthorized-device warnings.
+- Changed: Rendered View automatically selects its rendering method, uses compatibility fallback when necessary, and refreshes in the background for unsaved layout, JSON, CSS, and Dashboard Options changes without switching view modes or requiring a Save to Hub.
+- Fixed: Undo, Redo, and edit-history restoration now refresh Rendered View when changes affect the rendered appearance.
+- Added: A remembered **Default Overlap Behavior** preference. **Push** remains a temporary toolbar behavior rather than a saved default; previously saved Push defaults fall back to Warn.
+- Changed: Dashboard device-authorization confirmation now presents a clearer two-column change summary, omits zero-count operations, and separates Undo warnings from authorization details.
+- Changed: Standardized dialog headers, footers, action colors, focus outlines, and disabled-button appearance across all 39 dialogs in both Light and Dark themes. Apply/Confirm uses teal, Save uses green, Cancel/Close uses blue-gray, and destructive actions use red with white text.
+- Changed: Removed obsolete Experimental labels and refined neutral-button contrast and Help, dialog, tooltip, and status wording.
+- Bug fixes and UX improvements.
+
+
+## 1.17.728
+
+- Added: Optional DLS management of dashboard device authorizations during Save, including automatic authorization of required devices, an option to authorize all hub devices, and optional removal of unused authorizations.
+- Added: Separate invalid, unauthorized, and pending device-assignment states, with Dashboard Devices review and confirmation of new devices introduced by linked Preview.
+- Changed: Dashboard Devices selection, Room filtering, and In-Use/Unused/Selected filters now reflect the working layout and pending authorization changes, with simplified bulk actions.
+- Changed: Preview and Rendered View dashboard preparation now reuses auxiliary dashboards, checks device and Hub Variable authorizations for changes, and avoids repeated navigation configuration and unnecessary administration work.
+- Changed: Rendered View capture and styling were revised to isolate native tile appearances from Simple View backgrounds and improve handling of custom CSS, transparency, and stylesheet readiness.
+- Added: Automatic background rendering of newly added, copied, and reconfigured tiles without switching out of Simple View.
+- Changed: Preferences now offers compact quick-access Display Settings and a separate full grouped Preferences dialog. Settings continue to save immediately.
+- Fixed: Dashboard device verification and concurrent inventory/selection checks, with a read-only administration fallback when the normal selected-device lookup is unavailable.
+- Bug fixes and UX improvements.
+
+
+## 1.16.709
+
+- Added: **Find** and **Find All** to locate tiles by tile ID, device, Hubitat Room, or tile type, with optional selection and independent highlighting.
+- Added: New and Delete dashboard actions, including device selection, duplicate-name checks, optional JSON backup, and deletion safeguards.
+- Added: Native **Dashboard Options** and initial Grid Settings to the new-dashboard workflow, with optional Add Multiple tile placement after creation.
+- Changed: Add Multiple supports independent primary and secondary sorting and improved placement controls.
+- Added: Confirmation and authorization handling for new devices introduced by synchronized Preview tiles, including a pending-device indicator and review during Save.
+- Fixed: New Dashboard creation flow, device selection, grid initialization, and automatic tile placement issues.
+- Bug fixes and UX improvements.
+
+
+## 1.15.703
+
+- Changed: Preview and Rendered View preference changes are coordinated across multiple DLS windows. Enabling takes effect immediately, while disabling an in-use auxiliary dashboard is deferred until safe.
+- Added: Status messages for pending Preview and Rendered View preference changes across windows.
+- Changed: Help and stable-downgrade information updated for independent Preview and Rendered View dashboards.
+- Bug fixes and UX improvements.
+
+
+## 1.14.682
+
+- Added: **Add Multiple** creates tiles for multiple dashboard devices in one operation, with configurable templates, tile size, spacing, sorting, placement, and overlap handling.
+- Added: Automatic tile-template suggestions using Hubitat device types and `fullJson` dashboard capabilities, with device lookup progress, individual overrides, and filtered Select All/None controls.
+- Added: Hubitat Room filtering and sorting to Tile Devices, Dashboard Devices, Add Multiple, and Reports.
+- Changed: Selection Tree z-index ordering and conflict handling, including improved nested-stack ordering and updating existing tile CSS rules instead of creating redundant selectors.
+- Changed: Preview and Rendered View now use separate temporary Hubitat dashboards, with independent feature preferences, shared authorization checks, and cross-window coordination.
+- Fixed: Temporary Preview dashboard access protection and recovery controls during repeated dashboard updates and refreshes.
+- Changed: Reports cluster classification, toolbar controls, and Help documentation were reorganized and refined.
+- Bug fixes and UX improvements.
+
+
 ## 1.13.678
 
 - First 1.13 beta release.

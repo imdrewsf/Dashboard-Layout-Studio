@@ -10,9 +10,9 @@
                    "size":  2056827
                },
     "beta":  {
-                 "version":  "v1.13.678",
+                 "version":  "v1.18.787",
                  "releaseUrl":  "https://github.com/imdrewsf/Dashboard-Layout-Studio/releases/latest/download/dashboard-layout-studio-beta.html",
-                 "sha256":  "27ade0917c8bffe60408692a44408cff613e2827ffc218c8b576a76b2623a5eb",
-                 "size":  2082940
+                 "sha256":  "0080b63557894ac020465768fb1e6b0d395e183e29ed51c92c593b7a099efbec",
+                 "size":  2460637
              }
 }
