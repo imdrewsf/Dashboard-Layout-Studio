@@ -6,15 +6,15 @@
  * Hubitat File Manager and provides a launch link. DLS manages its own
  * updates after the initial installation.
  *
- * Version: 1.0.13
- * Build: 014
+ * Version: 1.0.14
+ * Build: 015
  *
  */
 
 import groovy.transform.Field
 
-@Field static final String APP_VERSION = "1.0.13"
-@Field static final String APP_BUILD = "014"
+@Field static final String APP_VERSION = "1.0.14"
+@Field static final String APP_BUILD = "015"
 @Field static final String DLS_FILE_NAME = "dashboard-layout-studio.html"
 @Field static final String DLS_LOCAL_PATH = "/local/dashboard-layout-studio.html"
 @Field static final String DLS_DOWNLOAD_URL = "https://raw.githubusercontent.com/imdrewsf/Dashboard-Layout-Studio/main/dashboard-layout-studio.html"
@@ -434,9 +434,31 @@ private String readAsyncError(response) {
 
 private Map getDlsFileStatus() {
     try {
-        List<Map<String, String>> files = getHubFiles() ?: []
-        Boolean exists = files.any { Map<String, String> file ->
-            String fileName = (file?.name ?: file?.fileName ?: "") as String
+        // Hubitat may return maps or FileManagerEntry objects depending on the platform.
+        def files = getHubFiles()
+        if (files == null) {
+            throw new RuntimeException("Hubitat returned no File Manager listing.")
+        }
+        Boolean exists = files.any { file ->
+            if (file == null) {
+                throw new RuntimeException("Hubitat returned an empty File Manager entry.")
+            }
+            String fileName
+            if (file instanceof Map) {
+                fileName = (file.name ?: file.fileName) as String
+            } else {
+                try {
+                    fileName = file.name as String
+                } catch (Exception ignored) {
+                    fileName = null
+                }
+                if (!fileName) {
+                    fileName = file.fileName as String
+                }
+            }
+            if (!fileName) {
+                throw new RuntimeException("Hubitat returned a File Manager entry without a name.")
+            }
             fileName == DLS_FILE_NAME
         }
         return [available: true, exists: exists]
